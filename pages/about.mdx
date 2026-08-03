@@ -1,5 +1,5 @@
 ---
-title: "About Page"
+title: "Graveyard Tour — Career Timeline | Spooky Developer"
 sidebarTitle: "About"
 description: "The Graveyard Tour page shows a scroll-animated timeline of 5 career milestones, each displayed as a tombstone-shaped card with a faint RIP watermark."
 ---
@@ -50,7 +50,7 @@ Each card is styled to look like a tombstone using a combination of Tailwind bor
 The vertical timeline is a left-bordered container with glowing dot markers at each entry:
 
 ```jsx
-<div className="relative border-l-4 border-haunt-tombstoneDark ml-4 space-y-24 pb-24">
+<div className="relative border-l-4 border-haunt-tombstoneDark ml-4 md:ml-1/2 space-y-24 pb-24">
   {TIMELINE.map((entry, i) => (
     <motion.div key={i} /* scroll animation */ className="relative pl-8 md:pl-16">
 

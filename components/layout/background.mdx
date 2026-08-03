@@ -1,10 +1,10 @@
 ---
 title: "Background: Atmospheric Animated Backdrop"
 sidebarTitle: "Background"
-description: "Fixed full-screen backdrop at z-index -1 featuring a dark teal base, 100 twinkling particles, a soft glow orb, and haunt-mode ghost silhouettes."
+description: "Fixed full-screen backdrop at z-index -1 featuring a dark teal base, 100 twinkling particles, a soft glow orb, and haunt-mode bat silhouettes."
 ---
 
-`Background` is the visual foundation of every page in the Spooky Developer portfolio. It sits at `z-index: -1`, permanently behind all other content, and produces the immersive Halloween atmosphere through several layered effects: a deep dark teal canvas, a field of 100 softly twinkling star-like particles, a blurred glow orb in the top-right corner, and — when haunt mode is active — two ghost silhouettes that drift diagonally across the screen on infinite loops.
+`Background` is the visual foundation of every page in the Spooky Developer portfolio. It sits at `z-index: -1`, permanently behind all other content, and produces the immersive Halloween atmosphere through several layered effects: a deep dark teal canvas, a field of 100 softly twinkling star-like particles, a blurred glow orb in the top-right corner, and — when haunt mode is active — two bat silhouettes that drift diagonally across the screen on infinite loops.
 
 ## What it renders
 
@@ -16,7 +16,7 @@ The outermost `div` uses `fixed inset-0 z-[-1] overflow-hidden pointer-events-no
 |---|---|
 | `fixed inset-0` | Covers the entire viewport and stays in place while the page scrolls |
 | `z-[-1]` | Places the layer behind every other element on the page |
-| `overflow-hidden` | Clips drifting ghosts and particles at the viewport edge |
+| `overflow-hidden` | Clips drifting bats and particles at the viewport edge |
 | `pointer-events-none` | Ensures the background never intercepts mouse events |
 | `bg-haunt-bg` | Fills the canvas with the `haunt-bg` colour token (`#0d2e35`) |
 
@@ -32,12 +32,12 @@ On mount, the component generates an array of 100 particle objects, each with ra
 
 A single `w-64 h-64 bg-haunt-moon/10 rounded-full blur-[100px]` `div` positioned `top-10 right-20` adds a soft teal ambient glow in the upper-right quadrant. It does not animate — it serves as a subtle depth cue that makes the background feel three-dimensional.
 
-### Drifting ghosts (haunt mode only)
+### Drifting bats (haunt mode only)
 
 When `isHaunted` is `true` (read from `useHaunt()`), two `motion.div` wrappers containing the `BatIcon` SVG drift across the screen:
 
-- **Ghost 1** starts off-screen left and travels to the right at `x: -100 → 100vw`, also rising from bottom to top (`y: 100vh → -100`), completing one pass every 15 seconds on an infinite loop.
-- **Ghost 2** mirrors the journey in reverse (right to left) at `y: 80vh → -100`, completing a pass every 20 seconds with a 5-second initial delay.
+- **Bat 1** starts off-screen left and travels to the right at `x: -100 → 100vw`, also rising from bottom to top (`y: 100vh → -100`), completing one pass every 15 seconds on an infinite loop.
+- **Bat 2** mirrors the journey in reverse (right to left) at `y: 80vh → -100`, completing a pass every 20 seconds with a 5-second initial delay. It is also rendered with a horizontal flip (`scaleX(-1)`) so it faces the direction of travel.
 
 Both are rendered at low opacity (`text-haunt-dark/50` and `text-haunt-dark/40`) so they read as atmospheric rather than distracting.
 
@@ -66,9 +66,9 @@ All usages of `bg-haunt-bg` across the project — including the `<header>` grad
 
 The particle count is set by the `Array.from({ length: 100 })` call in the component. Increase or decrease the number to tune performance vs. visual richness. Each particle is a lightweight `div` with a CSS transition; 100 particles adds negligible rendering cost on modern hardware.
 
-### Disabling drifting ghosts without disabling haunt mode
+### Disabling drifting bats without disabling haunt mode
 
-The ghosts are gated behind a simple `isHaunted &&` conditional. If you want to remove the ghosts while keeping other scare effects active, delete the `isHaunted && <Fragment>…</Fragment>` block from `Background.js`.
+The bats are gated behind a simple `isHaunted &&` conditional. If you want to remove the bats while keeping other scare effects active, delete the `isHaunted && <Fragment>…</Fragment>` block from `Background.js`.
 
 ## Source location
 

@@ -1,7 +1,7 @@
 ---
-title: "Articles"
+title: "Articles — Newsletter from Beyond | Spooky Developer"
 sidebarTitle: "Articles"
-description: "The Newsletter from Beyond page displays blog articles as interactive sealed envelopes that open on hover to reveal the paper letter inside."
+description: "Newsletter from Beyond shows blog articles as sealed envelopes — hover to watch the wax seal fade, the flap fold open, and the letter slide up for reading."
 ---
 
 The Articles page — titled **"Newsletter from Beyond"** — reimagines a standard blog index as a rack of sealed envelopes. Each envelope sits closed and mysterious until the visitor hovers over it, at which point the wax seal dissolves, the flap swings open, and the letter inside slides up to be read. It is the most tactile page in the portfolio and sets a strong first impression of the developer's attention to interaction detail.
@@ -52,19 +52,19 @@ A flat dark rectangle that forms the back face of the envelope.
 ```
 The letter sits tucked inside the envelope at rest. On hover, a CSS transition slides it **upward by 64 px** (`-translate-y-16`) and raises its `z-index` so it appears above the flap.
 
-### 3. Envelope Flap (top, front)
+### 3. Envelope Flaps (top and bottom)
 Two triangular shapes made with `clip-path` are layered to form a realistic envelope:
 
 | Element | `clip-path` | Role |
 |---|---|---|
-| Bottom flap | `polygon(0 100%, 50% 0, 100% 100%)` | Static bottom-point V-shape |
-| Top flap | `polygon(0 0, 50% 100%, 100% 0)` | Animated top-opening flap |
+| Bottom flap | `polygon(0 100%, 50% 0, 100% 100%)` | Static V-shape at the bottom half |
+| Top flap | `polygon(0 0, 50% 100%, 100% 0)` | Animated inverted-V that opens on hover |
 
-The top flap carries `origin-top transition-transform duration-500 group-hover:rotate-x-180`, so on hover it rotates 180 ° around its top edge — giving the illusion of the flap folding open.
+The top flap carries `origin-top transition-transform duration-500 group-hover:rotate-x-180`, so on hover it rotates 180° around its top edge — giving the illusion of the flap folding open. This rotation is a pure CSS transform driven by the Tailwind `group-hover:rotate-x-180` class, not Framer Motion.
 
 ## Wax Seal
 
-The red wax seal is rendered inside the top flap:
+The red wax seal is a child of the top-flap element, positioned at its bottom edge so it bridges both halves of the closed envelope:
 
 ```jsx
 <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2

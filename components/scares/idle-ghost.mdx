@@ -1,7 +1,7 @@
 ---
-title: "IdleGhost: Inactivity Ghost Slide-In"
+title: "IdleGhost: Inactivity-Triggered Ghost Slide-In Effect"
 sidebarTitle: "IdleGhost"
-description: "Slides a ghost icon in from the right edge of the viewport after 45 seconds of user inactivity, retreating on any new interaction."
+description: "Slides a ghost icon in from the right edge of the viewport after 45 seconds of user inactivity and retreats immediately on any new interaction."
 ---
 
 `IdleGhost` watches for quiet moments. After 45 uninterrupted seconds without a mouse movement, keystroke, click, or scroll, a `GhostIcon` glides in from the right side of the viewport to peer at the idle visitor. Any interaction immediately hides the ghost and resets the countdown. The component is entirely non-interactive — it uses `pointer-events-none` throughout so it can never accidentally capture the very events it listens for.

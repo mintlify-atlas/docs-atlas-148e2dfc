@@ -39,15 +39,23 @@ When active, up to five trailing `GhostIcon` elements are rendered via `AnimateP
 
 ## Persistence Behavior
 
-`HauntContext` initialises `isHaunted` from `localStorage` on first render:
+`HauntContext` initialises `isHaunted` to `true` immediately, then reconciles with `localStorage` inside a `useEffect` after first render:
 
 ```js
-const [isHaunted, setIsHaunted] = useState(() => {
+// Initial state is always true on first render
+const [isHaunted, setIsHaunted] = useState(true);
+
+useEffect(() => {
+  // Override with stored preference if one exists
   const stored = localStorage.getItem('haunt-enabled');
-  // Defaults to true if no preference has been saved yet
-  return stored !== null ? stored === 'true' : true;
-});
+  if (stored !== null) {
+    setIsHaunted(stored === 'true');
+  }
+  // If stored is null (first-ever visit), isHaunted stays true
+}, []);
 ```
+
+This means there is a brief first render where `isHaunted` is `true` before the `useEffect` fires. For returning visitors who have opted out, effects are enabled for one paint cycle and then disabled — in practice this is imperceptible, but it is the actual runtime sequence. On a first visit with no stored preference, `isHaunted` remains `true` for the entire session.
 
 On mount, `sessionStorage` is also checked for the spider's one-shot flag:
 
@@ -98,18 +106,22 @@ The button label reflects the current state and requires no extra prop threading
 
 ## Disabling Haunt Mode by Default
 
-Out of the box, `isHaunted` defaults to `true` for first-time visitors. To flip this to an opt-in model (effects off until the visitor enables them), change the fallback value in `HauntContext.js`:
+Out of the box, `isHaunted` defaults to `true` for first-time visitors. To flip this to an opt-in model (effects off until the visitor enables them), change the `useState` initial value in `HauntContext.js` and add a guard in the `useEffect`:
 
 ```js
-// In HauntContext.js — change the useState initial value:
-const [isHaunted, setIsHaunted] = useState(() => {
+// In HauntContext.js — change the initial value to false:
+const [isHaunted, setIsHaunted] = useState(false); // was: true
+
+useEffect(() => {
   const stored = localStorage.getItem('haunt-enabled');
-  // Change 'true' default to 'false' for opt-in mode:
-  return stored !== null ? stored === 'true' : false; // was: true
-});
+  if (stored !== null) {
+    setIsHaunted(stored === 'true');
+  }
+  // If stored is null (first-ever visit), isHaunted stays false — opt-in mode
+}, []);
 ```
 
-Returning visitors whose preference is already stored in `localStorage` are unaffected — only truly first-time visitors (no `'haunt-enabled'` key) will see the new default.
+Returning visitors whose preference is already stored in `localStorage` are unaffected — only truly first-time visitors (no `'haunt-enabled'` key) will see the new default of `false`.
 
 ## Selectively Disabling Effects
 

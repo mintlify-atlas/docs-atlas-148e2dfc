@@ -32,30 +32,30 @@ Every nav item is a `w-16 md:w-24 h-24 md:h-32 rounded-t-full` `<div>`, which pr
 
 | State | Classes applied |
 |---|---|
-| Default | `bg-haunt-tombstone border border-haunt-tombstoneDark text-haunt-bone/70` |
-| Hover | `hover:bg-haunt-tombstoneDark hover:-translate-y-2 transition-transform` |
+| Default | `bg-haunt-tombstone border-t-4 border-x-4 border-haunt-tombstoneDark text-haunt-bone` |
+| Hover | `hover:bg-haunt-tombstoneDark hover:-translate-y-2` |
 | Active route | `bg-haunt-tombstoneDark border-haunt-moon/50 text-haunt-moon -translate-y-4` |
 
 The active tombstone is lifted 16 px (`-translate-y-4`) and glows with a teal border tint (`border-haunt-moon/50`), making the current page immediately recognisable.
 
 ## Framer Motion opacity animation
 
-A `motion.div` wraps the active-state indicator inside each tombstone. When a link becomes the active route, the `motion.div` animates its `opacity` from `0` to `1`, producing a subtle fade-in on the teal highlight. This prevents the active state from appearing abruptly on navigation.
+A `motion.div` wraps the glow gradient overlay inside each tombstone. When a link becomes the active route, the `motion.div` animates its `opacity` from `0` to `1`, producing a subtle fade-in on the teal highlight. This prevents the active state from appearing abruptly on navigation. `initial={false}` skips the animation on the first render so the correct active state is shown immediately on page load.
 
 ```jsx
 <motion.div
+  className="absolute inset-0 rounded-t-full opacity-0 group-hover:opacity-100 bg-gradient-to-t from-transparent to-haunt-moon/10 pointer-events-none"
+  initial={false}
   animate={{ opacity: isActive ? 1 : 0 }}
-  transition={{ duration: 0.3 }}
-  className="absolute inset-0 rounded-t-full bg-haunt-moon/10"
 />
 ```
 
 ## Nav container
 
-The `<ul>` that holds all tombstones uses `overflow-x-auto min-w-max` to ensure the navigation remains usable on narrow screens.
+The outer `<nav>` element carries `w-full py-8 px-4 overflow-x-auto`, which enables horizontal scrolling when the tombstone row exceeds the viewport width. The inner `<ul>` uses `flex justify-center items-end gap-2 md:gap-4 min-w-max mx-auto` to keep all tombstones on one line and centred.
 
 <Tip>
-On mobile viewports the tombstone row can exceed the screen width. The `overflow-x-auto` class on the nav container enables horizontal scrolling so all nine links remain accessible without wrapping or truncation. No JavaScript is needed — it is pure CSS scrolling behaviour.
+On mobile viewports the tombstone row can exceed the screen width. The `overflow-x-auto` class on the `<nav>` element enables horizontal scrolling so all nine links remain accessible without wrapping or truncation. No JavaScript is needed — it is pure CSS scrolling behaviour.
 </Tip>
 
 ## Adding a new nav item

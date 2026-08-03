@@ -1,7 +1,7 @@
 ---
-title: "Testimonials"
+title: "Testimonials — Praise from the Living | Spooky Developer"
 sidebarTitle: "Testimonials"
-description: "The Praise from the Living page floats client testimonials across the screen as drifting ghosts — hover to pause one and read its message."
+description: "Praise from the Living floats client testimonials as drifting ghosts across the screen. Hover one to pause its flight and read the full quote in a tooltip."
 ---
 
 The Testimonials page — titled **"Praise from the Living"** — turns social proof into a haunted spectacle. Instead of a static card grid, each testimonial is embodied by a translucent ghost that endlessly drifts across the viewport. Visitors who catch a ghost by hovering over it pause its flight and see a tooltip card appear above it with the full quote. It is playful, memorable, and rewards curiosity.
@@ -102,7 +102,7 @@ The tooltip is `pointer-events-none` so it cannot interfere with the ghost's own
 
 ## Page Title Z-Index
 
-The `<h1>` title is given `relative z-index: 10` to keep it readable above the ghost layer, which sits in a `relative h-96` container directly below:
+The `<h1>` title is given `relative z-10` to keep it readable above the ghost layer, which sits in a `relative h-96` container directly below:
 
 ```jsx
 <h1 className="text-5xl text-haunt-moon mb-16 text-center relative z-10">

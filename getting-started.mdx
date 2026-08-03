@@ -1,5 +1,5 @@
 ---
-title: "Get Started with Spooky Developer"
+title: "Get Started with Spooky Developer — Local Setup Guide"
 sidebarTitle: "Getting Started"
 description: "Clone, install, and run Spooky Developer locally in under two minutes. Covers prerequisites, dev server, production build, and GitHub Pages deployment."
 ---
@@ -86,5 +86,5 @@ index.html
 3. **`App` component** — nests `HauntProvider` > `BrowserRouter` > `Routes` > `Layout` and registers all route children.
 
 <Tip>
-  The haunted mode toggle lives in the **Footer** component. Click "Awaken the spirits" to enable all atmospheric effects (cursor trail, spider scare, idle ghost), or "Calm the haunt" to disable them. Your preference is saved to `localStorage` and will be restored on your next visit.
+  The haunted mode toggle lives in the **Footer** component. Haunt mode **defaults to `true`** — all atmospheric effects (cursor trail, spider scare, idle ghost) are active for every first-time visitor. Click "Calm the haunt" to disable them, or "Awaken the spirits" to re-enable. Your preference is written to `localStorage` as `'true'` or `'false'` and restored automatically on every subsequent visit.
 </Tip>

@@ -39,6 +39,10 @@ The seven tokens cover every role in the interface — backgrounds, text, border
 
 ## How the Tokens Are Defined
 
+<Note>
+  The deployed site is a **pre-built Vite output** — there is no `tailwind.config.js` in the distributed files. The config shown below is what the original source project would have used to register these tokens. If you are building from source, edit `tailwind.config.js` as shown; if you are working with the compiled output, token values are baked directly into `assets/main.css`.
+</Note>
+
 The tokens are registered in `tailwind.config.js` under `theme.extend.colors`. Each value is a plain hex string — Tailwind then generates all the standard utility variants (`bg-*`, `text-*`, `border-*`, `ring-*`, etc.) automatically.
 
 ```js tailwind.config.js
@@ -113,6 +117,10 @@ To retheme the accent color from teal to, say, emerald green:
 ```
 
 Rebuild the CSS (`vite build` or `vite dev`) and every `text-haunt-moon`, `border-haunt-moon`, `bg-haunt-moon/20`, and shadow reference updates in one shot.
+
+<Note>
+  This workflow applies when building from the original source project with a `tailwind.config.js` present. In the pre-built deployment, token values are compiled into `assets/main.css` and changing them requires a full source rebuild.
+</Note>
 
 <Warning>
   The `haunt-moon` token is also referenced as a raw hex value (`rgba(94, 234, 212, ...)`) inside some `shadow-[...]` and `drop-shadow-[...]` arbitrary utilities in the compiled CSS. If you change the token, hunt down those arbitrary shadow values in the source JSX files and update them to match.

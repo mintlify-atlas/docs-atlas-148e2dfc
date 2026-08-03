@@ -56,13 +56,13 @@ All three existing scare effects (`CursorTrail`, `SpiderScare`, `IdleGhost`) sha
 
 1. Import `useHaunt` and gate everything behind `isHaunted`
 2. Set up your trigger (a timer, a DOM event, a scroll listener, etc.)
-3. Animate entry and exit with `AnimatePresence` + `motion.div`
+3. Animate entry and exit with `AnimatePresence` + `m.div`
 4. Mount the component once inside `Layout.js`
 
 ```jsx
 import { useState, useEffect } from 'react';
 import { AnimatePresence } from './assets/index';
-import { motion } from './assets/proxy';
+import { m } from './assets/proxy';
 import { useHaunt } from './assets/HauntContext';
 
 const MyScare = () => {
@@ -80,14 +80,14 @@ const MyScare = () => {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div
+        <m.div
           className="fixed top-0 left-0 pointer-events-none z-[9999]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
           {/* Your scare content */}
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );
@@ -131,11 +131,13 @@ Spooky Developer's Halloween palette is expressed through Tailwind utility class
     ```
   </Step>
 
-  <Step title="Remap the Tailwind theme tokens">
-    In `tailwind.config.js`, update the `haunt-*` colour values under `theme.extend.colors` to match your new palette. Every class that references a `haunt-*` token will update across the entire app automatically.
+  <Step title="Remap the Tailwind theme tokens (source builds only)">
+    In `tailwind.config.js`, update the `haunt-*` colour values under `theme.extend.colors` to match your new palette. Every class that references a `haunt-*` token will update across the entire app automatically after a rebuild.
+
+    > **Note:** The deployed site is a pre-built Vite output — there is no `tailwind.config.js` in the distributed files. This step applies when building from the original source project. In the compiled output, token values are baked into `assets/main.css` and require a full source rebuild to change.
 
     ```js
-    // tailwind.config.js
+    // tailwind.config.js (source project only)
     theme: {
       extend: {
         colors: {

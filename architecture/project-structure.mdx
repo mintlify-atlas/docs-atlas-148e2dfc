@@ -1,7 +1,7 @@
 ---
 title: "Project Structure: How Spooky Developer Is Organized"
 sidebarTitle: "Project Structure"
-description: "A complete map of every directory and file in Spooky Developer, from the Vite entry point through components, scares, icons, and the pages stub folder."
+description: "A complete map of every directory and file in Spooky Developer, from the app entry point through components, scares, icons, and the pages stub folder."
 ---
 
 Spooky Developer follows a flat, purposeful directory layout. There are no deeply nested feature folders — each directory has a single clear responsibility, which makes it easy to locate any piece of functionality and swap in your own content.
@@ -38,11 +38,11 @@ spooky-developer/
 
 ### `assets/`
 
-This is the compiled output directory that Vite targets for the entry modules. In development the source lives here directly — in production Vite bundles everything into hashed filenames (e.g., `main-Bx3kP9cQ.js`).
+This directory contains the pre-built JavaScript and CSS modules that power the application. All files are ready to serve directly — no build step is required.
 
 | File | Purpose |
 |---|---|
-| `main.js` | The single compiled entry module. Defines every page component — `HomePage`, `AboutPage`, `ProjectsPage`, `SkillsPage`, `WorkPage`, `CaseStudiesPage`, `ArticlesPage`, `TestimonialsPage`, `ContactPage`, `NotFoundPage` — and the root `App` function that wires them into React Router. |
+| `main.js` | The primary entry module. Defines every page component — `HomePage`, `AboutPage`, `ProjectsPage`, `SkillsPage`, `WorkPage`, `CaseStudiesPage`, `ArticlesPage`, `TestimonialsPage`, `ContactPage`, `NotFoundPage` — and the root `App` function that wires them into React Router. |
 | `HauntContext.js` | Exports `HauntProvider` (the context provider) and `useHaunt` (the consumer hook). All global interactive state lives here. |
 | `main.css` | Tailwind CSS base/components/utilities layers plus any custom `@keyframes` for the flicker and float animations used throughout the UI. |
 | `proxy.js` | Re-exports the `motion` object from Framer Motion so page components can import it without a direct dependency string. |
@@ -68,17 +68,8 @@ A single file, `SpookyIcons.js`, that exports five SVG icon components: `GhostIc
 
 Pre-built static HTML stub files (e.g., `About.html`, `Projects.html`) that can serve as fallback targets for direct URL access or for static hosting configurations that require individual HTML files per route.
 
-## Build Output
+## Static Deployment
 
-Running `npm run build` produces a `dist/` directory:
+Because Spooky Developer is a pre-built SPA, no compilation step is needed. The repository root is the deployable artifact — `index.html` bootstraps the app, and all assets are referenced by their stable filenames (`main.js`, `main.css`, etc.).
 
-```
-dist/
-├── index.html
-├── .nojekyll
-└── assets/
-    ├── main-[hash].js      # All application JS, tree-shaken and minified
-    └── main-[hash].css     # All Tailwind CSS, purged to only used classes
-```
-
-Vite appends a content hash to each filename (e.g., `main-Bx3kP9cQ.js`). This ensures browsers download fresh assets when the code changes and serve cached assets when it has not — optimal cache behaviour with zero configuration.
+The `.nojekyll` file at the root tells GitHub Pages to skip Jekyll processing and serve the files as-is, which is required for the module imports to resolve correctly.

@@ -1,10 +1,10 @@
 ---
-title: "Projects Page"
+title: "Trick or Treat — Interactive Project Doors | Spooky Dev"
 sidebarTitle: "Projects"
 description: "The Trick or Treat page shows 4 projects as interactive doors. Clicking a door triggers a 3D CSS flip to reveal whether the project is a treat or a trick."
 ---
 
-The Projects page turns the portfolio showcase into a Halloween game. Four tall arched doors — styled like tombstones — stand side by side in a grid. Visitors are invited to knock on them: clicking a door triggers a 3D `rotateY(−105deg)` CSS transform that swings it open, just like a real door on a hinge. Behind each door is either a **treat** (a satisfying success story) or a **trick** (a hard-fought technical challenge overcome). The icon revealed — `CandyIcon` for treats, `GhostIcon` for tricks — sets the mood before the project description appears.
+The Projects page turns the portfolio showcase into a Halloween game. Four tall arched doors — styled like tombstones — stand side by side in a grid. Visitors are invited to knock on them: clicking a door triggers a 3D `rotateY(105deg)` CSS transform that swings it open, just like a real door on a hinge. Behind each door is either a **treat** (a satisfying success story) or a **trick** (a hard-fought technical challenge overcome). The icon revealed — `CandyIcon` for treats, `GhostIcon` for tricks — sets the mood before the project description appears.
 
 ## The Trick or Treat Mechanic
 
@@ -30,7 +30,7 @@ const toggleDoor = (id) => {
 
 ### 3D Flip Animation
 
-The door panel is a Tailwind-styled `<div>` with `origin-left` so it rotates around its left edge like a hinged door. The open/closed state is toggled by conditionally applying the `rotate-y-105` class, which maps to `rotateY(−105deg)`:
+The door panel is a Tailwind-styled `<div>` with `origin-left` so it rotates around its left edge like a hinged door. The open/closed state is toggled by conditionally applying the `rotate-y-105` class, which maps to `rotateY(105deg)`:
 
 ```jsx
 <div

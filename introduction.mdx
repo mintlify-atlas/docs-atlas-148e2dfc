@@ -49,5 +49,5 @@ All colors are registered as Tailwind CSS custom properties under the `haunt-*` 
 | `haunt-dark` | *(near-black)* | Card backgrounds, door interiors |
 
 <Note>
-  **Haunted mode persists across page reloads.** When a user clicks "Awaken the spirits" in the footer, `HauntProvider` writes `'true'` to `localStorage.setItem('haunt-enabled', 'true')`. On the next visit the context reads this value and re-activates all effects automatically, so returning visitors are greeted with full atmospheric intensity.
+  **Haunted mode is on by default and persists across page reloads.** `HauntProvider` initialises `isHaunted` to `true` — so first-time visitors experience the full atmosphere immediately. Each time the toggle is clicked, `toggleHaunt` flips the value and calls `localStorage.setItem('haunt-enabled', String(isHaunted))`, writing either `'true'` or `'false'`. On subsequent visits the context reads `localStorage.getItem('haunt-enabled')` and restores the user's last preference automatically.
 </Note>

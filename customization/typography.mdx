@@ -164,7 +164,7 @@ The most common pattern in Spooky Developer is a `font-spooky` heading immediate
   @import "https://fonts.googleapis.com/css2?family=Nosifer&family=Inter:wght@300;400;500;600;700&display=swap";
   ```
 
-  **2. The `fontFamily.spooky` key in `tailwind.config.js`:**
+  **2. The `fontFamily.spooky` key in `tailwind.config.js` (source builds only):**
   ```js
   theme: {
     extend: {
@@ -177,4 +177,6 @@ The most common pattern in Spooky Developer is a `font-spooky` heading immediate
   ```
 
   The global `h1–h6` rule in `main.css` also hardcodes `font-family: Creepster, cursive`, so update that line too to keep heading styles in sync with the Tailwind class.
+
+  > **Note:** The deployed site is a pre-built Vite output with no `tailwind.config.js`. The config change above applies when building from the original source. In either case, the `main.css` `@import` and `h1–h6` rule edits are always required.
 </Tip>

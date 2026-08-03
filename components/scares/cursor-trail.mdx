@@ -1,7 +1,7 @@
 ---
-title: "CursorTrail: Ghost Icon Cursor Effect"
+title: "CursorTrail: Spectral Ghost Cursor Trail for Haunted Mode"
 sidebarTitle: "CursorTrail"
-description: "Renders a teal glow dot and a fading ghost-icon trail under the cursor whenever Haunted Mode is active on non-touch devices."
+description: "Renders a teal glow dot and a fading ghost-icon trail following the cursor on non-touch devices whenever Haunted Mode is active on the page."
 ---
 
 `CursorTrail` is a purely cosmetic overlay that follows the user's pointer across the viewport. It paints a teal circle directly under the cursor and leaves behind a dissolving procession of up to five `GhostIcon` sprites, giving the site a spectral feel without ever interrupting interaction. The component is self-contained: it reads mouse coordinates and the haunted flag from `HauntContext`, manages its own trail state, and renders nothing on touch devices or when Haunted Mode is off.
@@ -16,7 +16,7 @@ The component performs two checks before rendering anything:
 
 | Condition | How it is checked |
 |-----------|-------------------|
-| Non-touch device | `'ontouchstart' in window \|\| navigator.maxTouchPoints > 0` |
+| Not a touch device | `'ontouchstart' in window \|\| navigator.maxTouchPoints > 0` detects a touch device — the component renders only when this expression is `false` |
 | Haunted Mode on | `isHaunted === true` (from `useHaunt()`) |
 
 If either check fails the component returns `null` — no DOM nodes are mounted at all.
