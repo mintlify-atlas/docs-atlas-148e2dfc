@@ -1,0 +1,96 @@
+{
+  "projectType": "frontend",
+  "projectName": "Spooky Developer",
+  "projectDescription": "A Halloween-themed personal developer portfolio built with React, featuring interactive spooky effects, animated components, and a fully immersive haunted UI.",
+  "theme": "willow",
+  "primaryColor": "#5eead4",
+  "lightColor": "#fb923c",
+  "darkColor": "#0d2e35",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": ["introduction", "getting-started"]
+          },
+          {
+            "group": "Architecture",
+            "pages": ["architecture/project-structure", "architecture/routing", "architecture/haunt-context"]
+          }
+        ]
+      },
+      {
+        "tab": "Components",
+        "groups": [
+          {
+            "group": "Layout",
+            "pages": ["components/layout/layout", "components/layout/nav", "components/layout/background", "components/layout/footer"]
+          },
+          {
+            "group": "Scare Effects",
+            "pages": ["components/scares/cursor-trail", "components/scares/spider-scare", "components/scares/idle-ghost"]
+          },
+          {
+            "group": "Icons",
+            "pages": ["components/icons/spooky-icons"]
+          }
+        ]
+      },
+      {
+        "tab": "Pages",
+        "groups": [
+          {
+            "group": "Portfolio Pages",
+            "pages": ["pages/home", "pages/about", "pages/projects", "pages/skills", "pages/work"]
+          },
+          {
+            "group": "Content Pages",
+            "pages": ["pages/case-studies", "pages/articles", "pages/testimonials", "pages/contact", "pages/404"]
+          }
+        ]
+      },
+      {
+        "tab": "Customization",
+        "groups": [
+          {
+            "group": "Theming",
+            "pages": ["customization/color-palette", "customization/typography", "customization/animations"]
+          },
+          {
+            "group": "Configuration",
+            "pages": ["customization/haunt-mode", "customization/extending"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "HauntContext — toggleable global haunted mode with localStorage persistence",
+    "CursorTrail — ghost icon cursor trail effect (desktop only)",
+    "SpiderScare — spider drops from ceiling on first user click",
+    "IdleGhost — ghost slides in from right after 45 seconds of user inactivity",
+    "Tombstone navigation — graveyard-style nav with animated tombstone markers",
+    "Animated page transitions using Framer Motion",
+    "Interactive Projects page with flip-door 'Trick or Treat' mechanic",
+    "Skills Candy Bowl — hoverable candy wrappers revealing tech skills",
+    "Séance contact form with ghostly submission animation",
+    "Floating testimonials ghosts that pause on hover",
+    "Dark Halloween color palette (haunt-bg, haunt-moon, haunt-pumpkin, haunt-bone)",
+    "Custom Creepster spooky font with Inter body font"
+  ],
+  "publicApiSurface": [
+    "HauntProvider — React context provider wrapping the app",
+    "useHaunt() — hook returning { isHaunted, toggleHaunt, hasClicked, registerClick, mousePos }",
+    "CursorTrail — component rendering ghost icon trail following mouse",
+    "SpiderScare — component dropping spider SVG on first click",
+    "IdleGhost — component showing ghost after 45s of inactivity",
+    "Layout — root layout component composing Nav, Background, scares, Footer, and Outlet",
+    "Nav — tombstone-style navigation bar with React Router NavLinks",
+    "Background — atmospheric animated background component",
+    "Footer — site footer component",
+    "SpookyIcons: GhostIcon, BatIcon, SpiderIcon, PumpkinIcon, CandyIcon",
+    "Routes: /, /about, /projects, /skills, /work, /case-studies, /articles, /testimonials, /contact, /* (404)"
+  ]
+}

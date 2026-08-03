@@ -1,0 +1,138 @@
+---
+title: "Halloween Color Palette: The Haunt Design Tokens"
+sidebarTitle: "Color Palette"
+description: "A complete reference for the seven Haunt color tokens — dark teals, glowing accents, and warm bone tones that define the Spooky Developer aesthetic."
+---
+
+Every color in Spooky Developer flows from a tight palette of seven custom Tailwind tokens — all named after things that go bump in the night. From the deep, cave-dark `haunt-bg` that wraps every page to the bioluminescent `haunt-moon` glow that pulses on interactive elements, these tokens form a deliberate aesthetic system: midnight atmosphere cut through by just enough spectral light to navigate by. Understanding the tokens is the first step to bending the site's look to your will.
+
+## Color Token Reference
+
+The seven tokens cover every role in the interface — backgrounds, text, borders, accents, and decorative surfaces.
+
+| Token | Hex | Sample Tailwind classes | Usage |
+|---|---|---|---|
+| `haunt-bg` | `#0d2e35` | `bg-haunt-bg`, `text-haunt-bg` | Main page background |
+| `haunt-dark` | `#081c20` | `bg-haunt-dark`, `text-haunt-dark`, `border-haunt-dark` | Deep shadows, tombstone interiors |
+| `haunt-moon` | `#5eead4` | `bg-haunt-moon`, `text-haunt-moon`, `border-haunt-moon` | Active nav, glow effects, primary accent |
+| `haunt-pumpkin` | `#fb923c` | `bg-haunt-pumpkin`, `text-haunt-pumpkin` | Year labels, orange accents |
+| `haunt-bone` | `#fef3c7` | `text-haunt-bone`, `bg-haunt-bone` | Body text color |
+| `haunt-tombstone` | `#475569` | `bg-haunt-tombstone`, `border-haunt-tombstone` | Tombstone surfaces |
+| `haunt-tombstoneDark` | `#334155` | `bg-haunt-tombstoneDark`, `border-haunt-tombstoneDark` | Tombstone borders, card edges |
+
+### Swatch Preview
+
+<CardGroup cols={4}>
+  <Card title="haunt-bg" style={{background: '#0d2e35', color: '#fef3c7'}}>
+    `#0d2e35`
+  </Card>
+  <Card title="haunt-dark" style={{background: '#081c20', color: '#fef3c7'}}>
+    `#081c20`
+  </Card>
+  <Card title="haunt-moon" style={{background: '#5eead4', color: '#081c20'}}>
+    `#5eead4`
+  </Card>
+  <Card title="haunt-pumpkin" style={{background: '#fb923c', color: '#081c20'}}>
+    `#fb923c`
+  </Card>
+</CardGroup>
+
+## How the Tokens Are Defined
+
+The tokens are registered in `tailwind.config.js` under `theme.extend.colors`. Each value is a plain hex string — Tailwind then generates all the standard utility variants (`bg-*`, `text-*`, `border-*`, `ring-*`, etc.) automatically.
+
+```js tailwind.config.js
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      colors: {
+        'haunt-bg':           '#0d2e35',
+        'haunt-dark':         '#081c20',
+        'haunt-moon':         '#5eead4',
+        'haunt-pumpkin':      '#fb923c',
+        'haunt-bone':         '#fef3c7',
+        'haunt-tombstone':    '#475569',
+        'haunt-tombstoneDark':'#334155',
+      },
+    },
+  },
+  plugins: [],
+}
+```
+
+To change a color site-wide, update the hex value in this config and rebuild. Every utility class that references the token updates automatically — no search-and-replace required.
+
+<Note>
+  Tailwind JIT generates utility classes on demand. If you add a brand-new token, make sure the relevant utility classes (e.g. `bg-haunt-newtoken`) actually appear in your source files, otherwise Tailwind won't emit them in the final CSS.
+</Note>
+
+## Opacity Modifiers
+
+All seven tokens support Tailwind's slash opacity syntax, and the project uses this heavily throughout. Append `/<number>` to any color utility to set its opacity at the call site — no extra CSS variables or wrapper classes needed.
+
+```jsx
+{/* 20% teal tint — glassmorphism card background */}
+<div className="bg-haunt-moon/20 backdrop-blur-md" />
+
+{/* 30% teal border — subtle panel outline */}
+<div className="border border-haunt-moon/30" />
+
+{/* 80% bone text — softened body copy */}
+<p className="text-haunt-bone/80" />
+
+{/* 50% dark overlay — translucent scrim */}
+<div className="bg-haunt-dark/50" />
+```
+
+<Tip>
+  Glassmorphism cards in the project — such as the candy bowl backdrop on the Skills page and the contact form panel — combine `bg-haunt-moon/20` with `backdrop-blur-md` to create the frosted-glass effect. The `backdrop-blur-*` utilities require a browser that supports `backdrop-filter`, which all modern evergreen browsers do.
+</Tip>
+
+The following opacity steps appear in the compiled stylesheet and are safe to use without triggering a Tailwind rebuild:
+
+| Step | Equivalent alpha | Common use |
+|---|---|---|
+| `/10` | 10% | Faint hover backgrounds |
+| `/20` | 20% | Glassmorphism fills |
+| `/30` | 30% | Subtle borders, tinted backgrounds |
+| `/50` | 50% | Mid-weight overlays, disabled states |
+| `/80` | 80% | Nearly-opaque backgrounds, muted text |
+
+## Changing a Token
+
+To retheme the accent color from teal to, say, emerald green:
+
+```js tailwind.config.js
+// Before
+'haunt-moon': '#5eead4',
+
+// After — swap to emerald
+'haunt-moon': '#34d399',
+```
+
+Rebuild the CSS (`vite build` or `vite dev`) and every `text-haunt-moon`, `border-haunt-moon`, `bg-haunt-moon/20`, and shadow reference updates in one shot.
+
+<Warning>
+  The `haunt-moon` token is also referenced as a raw hex value (`rgba(94, 234, 212, ...)`) inside some `shadow-[...]` and `drop-shadow-[...]` arbitrary utilities in the compiled CSS. If you change the token, hunt down those arbitrary shadow values in the source JSX files and update them to match.
+</Warning>
+
+## Scrollbar Styling
+
+`main.css` applies the haunt palette to the custom scrollbar as well:
+
+```css
+::-webkit-scrollbar-track {
+  background-color: rgb(8 28 32);      /* haunt-dark */
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: #5eead44d;         /* haunt-moon / ~30% */
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #5eead480;         /* haunt-moon / 50% */
+}
+```
+
+This keeps the browser chrome on-theme without any additional JavaScript.

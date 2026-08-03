@@ -1,0 +1,90 @@
+---
+title: "Get Started with Spooky Developer"
+sidebarTitle: "Getting Started"
+description: "Clone, install, and run Spooky Developer locally in under two minutes. Covers prerequisites, dev server, production build, and GitHub Pages deployment."
+---
+
+Getting Spooky Developer running locally takes less than two minutes. The project has no backend — it is a fully static React SPA built with Vite, so everything you need is bundled at build time and served as plain files.
+
+## Prerequisites
+
+- **Node.js 18+** — Vite 4+ and React 18 require Node 18 or later.
+- **Git** — to clone the repository.
+
+## Setup
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/apursley2012/spooky-developer.git
+    cd spooky-developer
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    Choose your preferred package manager:
+
+    <CodeGroup>
+      ```bash npm
+      npm install
+      ```
+
+      ```bash yarn
+      yarn
+      ```
+
+      ```bash pnpm
+      pnpm install
+      ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Start the development server">
+    ```bash
+    npm run dev
+    ```
+
+    Vite starts a hot-reloading dev server at **http://localhost:5173**. Changes to any source file are reflected instantly without a full page reload.
+  </Step>
+
+  <Step title="Build for production">
+    ```bash
+    npm run build
+    ```
+
+    Vite compiles and tree-shakes the entire application and writes the output to the `dist/` directory. The bundle includes `index.html` plus hashed JS and CSS assets inside `dist/assets/`.
+
+    Preview the production build locally before deploying:
+
+    ```bash
+    npm run preview
+    ```
+  </Step>
+</Steps>
+
+## GitHub Pages Deployment
+
+The repository includes a `.nojekyll` file at the root. This file tells GitHub Pages to skip Jekyll processing and serve the raw files directly — essential for Vite projects, because Jekyll ignores files and folders whose names start with an underscore, which would break the hashed asset filenames Vite generates.
+
+To deploy, push the contents of `dist/` to your `gh-pages` branch (or configure GitHub Actions to do so automatically).
+
+## Project Entry Point
+
+Understanding how the app boots helps when customizing it:
+
+```
+index.html
+  └── <script type="module" src="./assets/main.js">
+        └── App component (function B in main.js)
+              └── HauntProvider
+                    └── BrowserRouter
+                          └── Routes → Layout → page components
+```
+
+1. **`index.html`** — the single HTML shell. It contains a `<div id="root">` and a `<script type="module">` that loads `assets/main.js`.
+2. **`assets/main.js`** — the compiled root module. It defines every page component and the top-level `App` function (`B`), then calls `ReactDOM.render(<App />, document.getElementById('root'))`.
+3. **`App` component** — nests `HauntProvider` > `BrowserRouter` > `Routes` > `Layout` and registers all route children.
+
+<Tip>
+  The haunted mode toggle lives in the **Footer** component. Click "Awaken the spirits" to enable all atmospheric effects (cursor trail, spider scare, idle ghost), or "Calm the haunt" to disable them. Your preference is saved to `localStorage` and will be restored on your next visit.
+</Tip>

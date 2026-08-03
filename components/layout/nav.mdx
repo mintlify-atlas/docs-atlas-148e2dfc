@@ -1,0 +1,89 @@
+---
+title: "Nav: Tombstone-Shaped Navigation Bar"
+sidebarTitle: "Nav"
+description: "The Nav component renders a horizontal row of tombstone-shaped NavLink buttons, one for each route, with lift animations on hover and active states."
+---
+
+`Nav` turns the site's top navigation bar into a graveyard fence. Each link is shaped like a tombstone — rounded top, flat base — and animates upward when hovered or active, giving the impression of tombstones rising from the ground. The component is rendered inside the sticky `<header>` in `Layout`.
+
+## Link definitions
+
+The full set of routes is declared as a static constant inside the component:
+
+```js
+const LINKS = [
+  { path: '/',             label: 'Home' },
+  { path: '/about',        label: 'About' },
+  { path: '/projects',     label: 'Projects' },
+  { path: '/skills',       label: 'Skills' },
+  { path: '/work',         label: 'Work' },
+  { path: '/case-studies', label: 'Cases' },
+  { path: '/articles',     label: 'Articles' },
+  { path: '/testimonials', label: 'Praise' },
+  { path: '/contact',      label: 'Contact' },
+];
+```
+
+Each entry maps directly to a `<Route>` defined in `main.js`.
+
+## Tombstone shape and styling
+
+Every nav item is a `w-16 md:w-24 h-24 md:h-32 rounded-t-full` `<div>`, which produces the characteristic tombstone silhouette across all viewport sizes. The label text sits centred inside.
+
+| State | Classes applied |
+|---|---|
+| Default | `bg-haunt-tombstone border border-haunt-tombstoneDark text-haunt-bone/70` |
+| Hover | `hover:bg-haunt-tombstoneDark hover:-translate-y-2 transition-transform` |
+| Active route | `bg-haunt-tombstoneDark border-haunt-moon/50 text-haunt-moon -translate-y-4` |
+
+The active tombstone is lifted 16 px (`-translate-y-4`) and glows with a teal border tint (`border-haunt-moon/50`), making the current page immediately recognisable.
+
+## Framer Motion opacity animation
+
+A `motion.div` wraps the active-state indicator inside each tombstone. When a link becomes the active route, the `motion.div` animates its `opacity` from `0` to `1`, producing a subtle fade-in on the teal highlight. This prevents the active state from appearing abruptly on navigation.
+
+```jsx
+<motion.div
+  animate={{ opacity: isActive ? 1 : 0 }}
+  transition={{ duration: 0.3 }}
+  className="absolute inset-0 rounded-t-full bg-haunt-moon/10"
+/>
+```
+
+## Nav container
+
+The `<ul>` that holds all tombstones uses `overflow-x-auto min-w-max` to ensure the navigation remains usable on narrow screens.
+
+<Tip>
+On mobile viewports the tombstone row can exceed the screen width. The `overflow-x-auto` class on the nav container enables horizontal scrolling so all nine links remain accessible without wrapping or truncation. No JavaScript is needed — it is pure CSS scrolling behaviour.
+</Tip>
+
+## Adding a new nav item
+
+<Steps>
+  <Step title="Add an entry to LINKS">
+    Open `components/layout/Nav.js` and append a new object to the `LINKS` array:
+
+    ```js
+    { path: '/uses', label: 'Uses' },
+    ```
+  </Step>
+  <Step title="Add a matching Route in main.js">
+    Open `assets/main.js` and add a `<Route>` inside the root layout route:
+
+    ```jsx
+    <Route path="uses" element={<UsesPage />} />
+    ```
+
+    The `path` value must match the `path` field you added to `LINKS` (without the leading `/`).
+  </Step>
+  <Step title="Create the page component">
+    Create the corresponding page component and import it in `main.js`. The new tombstone will appear automatically in the nav bar and will receive the active lift animation when its route is visited.
+  </Step>
+</Steps>
+
+## Source location
+
+```
+components/layout/Nav.js
+```
